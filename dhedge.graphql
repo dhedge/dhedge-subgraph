@@ -1,26 +1,26 @@
-type DaoAddressSet @entity {
+type DaoAddressSet @entity(immutable: true) {
   id: ID!
   dao: Bytes! # address
 }
 
-type DaoFeeSet @entity {
+type DaoFeeSet @entity(immutable: true) {
   id: ID!
   numerator: BigInt! # uint256
   denominator: BigInt! # uint256
 }
 
-type ExitFeeCooldownSet @entity {
+type ExitFeeCooldownSet @entity(immutable: true) {
   id: ID!
   cooldown: BigInt! # uint256
 }
 
-type ExitFeeSet @entity {
+type ExitFeeSet @entity(immutable: true) {
   id: ID!
   numerator: BigInt! # uint256
   denominator: BigInt! # uint256
 }
 
-type FundCreated @entity {
+type FundCreated @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   isPoolPrivate: Boolean! # bool
@@ -33,44 +33,44 @@ type FundCreated @entity {
   uniqueManager: Manager!
 }
 
-type MaximumSupportedAssetCountSet @entity {
+type MaximumSupportedAssetCountSet @entity(immutable: true) {
   id: ID!
   count: BigInt! # uint256
 }
 
-type OwnershipTransferred @entity {
+type OwnershipTransferred @entity(immutable: true) {
   id: ID!
   previousOwner: Bytes! # address
   newOwner: Bytes! # address
 }
 
-type ProxyCreated @entity {
+type ProxyCreated @entity(immutable: true) {
   id: ID!
   proxy: Bytes! # address
 }
 
-type Approval @entity {
+type Approval @entity(immutable: true) {
   id: ID!
   owner: Bytes! # address
   spender: Bytes! # address
   value: BigInt! # uint256
 }
 
-type AssetAdded @entity {
+type AssetAdded @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   manager: Bytes! # address
   assetKey: Bytes! # bytes32
 }
 
-type AssetRemoved @entity {
+type AssetRemoved @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   manager: Bytes! # address
   assetKey: Bytes! # address
 }
 
-type Deposit @entity {
+type Deposit @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   investor: Bytes! # address
@@ -86,7 +86,7 @@ type Deposit @entity {
   uniqueInvestor: Investor!
 }
 
-type Exchange @entity {
+type Exchange @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   manager: Bytes! # address
@@ -101,7 +101,7 @@ type Exchange @entity {
   pool: Pool!
 }
 
-type ManagerFeeMinted @entity {
+type ManagerFeeMinted @entity(immutable: true) {
   id: ID!
   pool: Bytes! # address
   manager: Bytes! # address
@@ -114,7 +114,7 @@ type ManagerFeeMinted @entity {
   managerFeesEarnedUsd: BigDecimal! # $ value of fee minted
 }
 
-type ManagerFeeSet @entity {
+type ManagerFeeSet @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   manager: Bytes! # address
@@ -122,18 +122,18 @@ type ManagerFeeSet @entity {
   denominator: BigInt! # uint256
 }
 
-type ManagerUpdated @entity {
+type ManagerUpdated @entity(immutable: true) {
   id: ID!
   newManager: Bytes! # address
   newManagerName: String! # string
 }
 
-type PoolPrivacyUpdated @entity {
+type PoolPrivacyUpdated @entity(immutable: true) {
   id: ID!
   isPoolPrivate: Boolean! # bool
 }
 
-type Transfer @entity {
+type Transfer @entity(immutable: true) {
   id: ID!
   from: Bytes! # address
   to: Bytes! # address
@@ -143,7 +143,7 @@ type Transfer @entity {
   blockTimestamp: BigInt!
 }
 
-type Withdrawal @entity {
+type Withdrawal @entity(immutable: true) {
   id: ID!
   fundAddress: Bytes! # address
   investor: Bytes! # address
@@ -159,12 +159,12 @@ type Withdrawal @entity {
   block: Int!
 }
 
-type Pool @entity {
+type Pool @entity(immutable: false) {
   id: ID!
   fundAddress: Bytes! # address
   name: String! # string
   manager: Bytes! # address
-  managerName: String! # string`
+  managerName: String! # string
   totalSupply: BigInt! # uint256
   fundValue: BigInt! # uint256
   tokenPrice: BigInt! # uint256
@@ -174,14 +174,14 @@ type Pool @entity {
   isPrivatePool: Boolean! # bool
 }
 
-type Investor @entity {
+type Investor @entity(immutable: false) {
   id: ID!
   investorAddress: Bytes! # address
   deposits: [Deposit!]! @derivedFrom(field: "uniqueInvestor")
   withdrawals: [Withdrawal!]! @derivedFrom(field: "uniqueInvestor")
 }
 
-type Manager @entity {
+type Manager @entity(immutable: false) {
   id: ID!
   managerAddress: Bytes! # address
   fundCreated: [FundCreated!]! @derivedFrom(field: "uniqueManager")
